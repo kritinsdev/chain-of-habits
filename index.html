@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Chain of Habits</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0B0F17" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Chain" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <div class="frame">
+
+    <!-- ════════ TOP BAR ════════ -->
+    <header class="topbar reveal r1">
+      <div class="logo">
+        <svg class="peak" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="2.5" y="9" width="11" height="8" rx="4" stroke="#F59E4C" stroke-width="1.8" />
+          <rect x="12.5" y="9" width="11" height="8" rx="4" stroke="#EDF1F6" stroke-width="1.8" />
+        </svg>
+        <div>
+          CHAIN OF HABITS
+          <small>DON&rsquo;T BREAK IT</small>
+        </div>
+      </div>
+
+      <nav class="tabs">
+        <button id="nav-today" class="active">TODAY</button>
+        <button id="nav-chain">THE CHAIN</button>
+      </nav>
+
+      <div class="altimeter">
+        <span id="hdr-date"></span><br />
+        CHAIN <b id="hdr-current">0</b> · BEST <b id="hdr-best">0</b>
+      </div>
+    </header>
+
+    <!-- ════════ VIEW · TODAY ════════ -->
+    <section class="view on" id="view-today">
+
+      <div class="today-grid">
+
+        <div class="today-left">
+          <!-- streak -->
+          <section class="streak">
+            <div class="micro">CURRENT CHAIN</div>
+            <div class="num"><span id="streak-num">0</span><span class="unit">links</span></div>
+            <div class="line" id="streak-line"></div>
+            <div class="sub" id="streak-sub"></div>
+          </section>
+
+          <!-- 14-day ledger -->
+          <section class="ledger-wrap">
+            <div class="head">
+              <div class="micro" style="color: var(--dim)">LAST 14 DAYS</div>
+              <div class="micro">FULL BAR = LINK FORGED</div>
+            </div>
+            <div class="ledger" id="ledger"></div>
+          </section>
+        </div>
+
+        <!-- habits -->
+        <section class="habits">
+          <div class="head">
+            <h2>Today&rsquo;s habits</h2>
+            <div class="count" id="habit-count"></div>
+          </div>
+          <div id="habit-list"></div>
+          <button class="add-habit" id="btn-add">+ ADD A HABIT</button>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ════════ VIEW · CHAIN ════════ -->
+    <section class="view" id="view-chain">
+
+      <div class="chain-grid">
+
+        <!-- ── chain ── -->
+        <section class="chain-panel">
+          <div class="label-row">
+            <h2>The chain</h2>
+            <div class="label-right">
+              <div class="micro">1 PERFECT DAY = 1 LINK</div>
+              <button class="zoom-btn" id="btn-zoom" hidden>SHOW ALL</button>
+            </div>
+          </div>
+
+          <div class="chain-stage gl" id="chain-stage">
+            <canvas id="gl-canvas" aria-label="Habit chain"></canvas>
+            <div class="empty-chain" id="chain-empty" hidden>No links yet.<br />Add a habit and forge the first one.
+            </div>
+            <div id="chain-2d" hidden></div>
+          </div>
+
+          <div class="chain-caption">
+            <div>
+              <div class="k micro">CURRENT CHAIN</div>
+              <div class="v"><b id="cc-current">0</b> <small>LINKS</small></div>
+            </div>
+            <div>
+              <div class="k micro">LONGEST CHAIN</div>
+              <div class="v"><b id="cc-longest">0</b> <small>LINKS</small></div>
+            </div>
+            <div>
+              <div class="k micro">PIECES</div>
+              <div class="v"><b id="cc-pieces">0</b></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── chain log ── -->
+        <section class="log">
+          <div class="head">
+            <h2>Chain log</h2>
+            <div class="micro">SINCE DAY ONE</div>
+          </div>
+          <div class="row">
+            <div class="k">Today</div>
+            <div class="v" id="lg-today">-</div>
+          </div>
+          <div class="row">
+            <div class="k">Days tracked</div>
+            <div class="v" id="lg-days">-</div>
+          </div>
+          <div class="row">
+            <div class="k">Links forged (perfect days)</div>
+            <div class="v" id="lg-links">-</div>
+          </div>
+          <div class="row">
+            <div class="k">Longest chain</div>
+            <div class="v" id="lg-longest">-</div>
+          </div>
+          <div class="row">
+            <div class="k">Chain pieces</div>
+            <div class="v" id="lg-pieces">-</div>
+          </div>
+          <div class="row">
+            <div class="k">Habits completed, total</div>
+            <div class="v" id="lg-total">-</div>
+          </div>
+          <p class="verse" id="log-verse"></p>
+        </section>
+
+      </div>
+
+    </section>
+
+    <footer>
+      <div class="micro">CHAIN OF HABITS</div>
+      <div class="micro" style="color: var(--amber-deep); letter-spacing: 0.12em;">ONE LINK AT A TIME</div>
+      <div class="micro" id="footer-best">BEST 0</div>
+    </footer>
+
+  </div>
+
+  <!-- ════════ ADD HABIT MODAL ════════ -->
+  <div class="veil" id="veil">
+    <div class="sheet">
+      <h3>New habit</h3>
+      <p class="whisper">Small, daily, non-negotiable.</p>
+
+      <label class="micro" for="f-name">HABIT</label>
+      <input type="text" id="f-name" maxlength="60" placeholder="e.g. Morning run" autocomplete="off" />
+
+      <label class="micro" for="f-time">AT WHAT TIME</label>
+      <input type="time" id="f-time" value="08:00" />
+
+      <label class="micro">ON DAYS</label>
+      <div class="days-row" id="days-row">
+        <button data-day="1" title="Monday">M</button>
+        <button data-day="2" title="Tuesday">T</button>
+        <button data-day="3" title="Wednesday">W</button>
+        <button data-day="4" title="Thursday">T</button>
+        <button data-day="5" title="Friday">F</button>
+        <button data-day="6" title="Saturday">S</button>
+        <button data-day="7" title="Sunday">S</button>
+      </div>
+
+      <label class="micro" for="f-detail">NOTE (OPTIONAL)</label>
+      <input type="text" id="f-detail" maxlength="40" placeholder="20 minutes · no excuses" autocomplete="off" />
+
+      <div class="sheet-actions">
+        <button class="cancel" id="btn-cancel">CANCEL</button>
+        <button class="commit" id="btn-commit">ADD HABIT</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+
+  <!-- ════════ 3D CHAIN (three.js) ════════ -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="chain.js"></script>
+
+</body>
+
+</html>
