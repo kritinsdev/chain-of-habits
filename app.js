@@ -503,6 +503,34 @@
     toast('Habit deleted.');
   }
 
+  /* ════════ reset ════════ */
+  const resetVeil = document.getElementById('veil-reset');
+  function openReset() { resetVeil.classList.add('open'); }
+  function closeReset() { resetVeil.classList.remove('open'); }
+
+  function afterWipe(msg) {
+    save();
+    closeReset();
+    chainZoom = 'window';
+    show(location.hash === '#chain' ? 'chain' : 'today');
+    toast(msg);
+  }
+
+  function resetProgress() {
+    const tk = todayKey();
+    state.completions = {};
+    state.startDate = tk;
+    // habits survive but restart from today: leaving an older `created` would
+    // let healState drag startDate back and re-open the days we just cleared
+    state.habits.forEach(h => { h.created = tk; });
+    afterWipe('Progress reset. Day one again.');
+  }
+
+  function eraseEverything() {
+    state = { startDate: todayKey(), habits: [], completions: {} };
+    afterWipe('Everything erased. A blank slate.');
+  }
+
   /* ════════ modal ════════ */
   const veil = document.getElementById('veil');
   let selectedDays = new Set(ALL_DAYS);
@@ -556,8 +584,15 @@
       syncDayButtons();
     }));
   veil.addEventListener('click', (e) => { if (e.target === veil) closeModal(); });
+
+  document.getElementById('btn-reset').addEventListener('click', openReset);
+  document.getElementById('btn-reset-cancel').addEventListener('click', closeReset);
+  document.getElementById('btn-reset-progress').addEventListener('click', resetProgress);
+  document.getElementById('btn-reset-all').addEventListener('click', eraseEverything);
+  resetVeil.addEventListener('click', (e) => { if (e.target === resetVeil) closeReset(); });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape') { closeModal(); closeReset(); }
     if (e.key === 'Enter' && veil.classList.contains('open')) commitHabit();
   });
 

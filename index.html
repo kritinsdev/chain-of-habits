@@ -158,6 +158,10 @@
             <div class="v" id="lg-total">-</div>
           </div>
           <p class="verse" id="log-verse"></p>
+
+          <div class="log-danger">
+            <button class="danger-btn" id="btn-reset">RESET THE CHAIN</button>
+          </div>
         </section>
 
       </div>
@@ -201,6 +205,29 @@
       <div class="sheet-actions">
         <button class="cancel" id="btn-cancel">CANCEL</button>
         <button class="commit" id="btn-commit">ADD HABIT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ RESET MODAL ════════ -->
+  <div class="veil" id="veil-reset">
+    <div class="sheet">
+      <h3>Reset the chain</h3>
+      <p class="whisper">There is no undo. Choose carefully.</p>
+
+      <div class="reset-choice">
+        <button class="reset-opt" id="btn-reset-progress">
+          <b>RESET PROGRESS</b>
+          <small>Clears every completion and starts counting from today. Your habits stay.</small>
+        </button>
+        <button class="reset-opt danger" id="btn-reset-all">
+          <b>ERASE EVERYTHING</b>
+          <small>Deletes all habits and all history. A blank slate.</small>
+        </button>
+      </div>
+
+      <div class="sheet-actions one">
+        <button class="cancel" id="btn-reset-cancel">CANCEL</button>
       </div>
     </div>
   </div>
